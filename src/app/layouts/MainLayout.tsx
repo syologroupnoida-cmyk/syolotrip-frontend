@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Header, ScreenType } from '@/components/navigation/Header';
-import { Footer } from '@/components/navigation/Footer';
+import { ScreenType } from '@/components/navigation/Header';
+import { ReferenceHeader, ReferenceFooter } from '@/components/ReferenceDesign';
 import { AuthModal } from '@/components/ui/AuthModal';
 import { WishlistModal } from '@/components/ui/WishlistModal';
 import { useAuth } from '@/hooks/useAuth';
@@ -98,21 +98,13 @@ export const MainLayout: React.FC = () => {
   return (
     <div className="min-h-screen flex flex-col bg-white">
       {/* Unified Header */}
-      <Header
+      <ReferenceHeader
         activeScreen={activeScreen}
         setActiveScreen={handleNavigateScreen}
-        currentPath={location.pathname}
         user={user}
         bizContext={bizContext}
         onOpenAuth={() => setIsAuthOpen(true)}
-        onPartnerLogin={() => navigate('/partner/login')}
-        onBusinessLogin={() => navigate('/business/login')}
         onLogout={logout}
-        onOpenWishlist={() => setIsWishlistOpen(true)}
-        wishlistCount={wishlistCount}
-        onNavigateDashboardTab={(tab) => {
-          navigate(`/dashboard?tab=${tab}`);
-        }}
       />
 
       {/* Main Module Content */}
@@ -121,7 +113,7 @@ export const MainLayout: React.FC = () => {
       </main>
 
       {/* Global Footer */}
-      <Footer onNavigate={handleNavigateScreen} />
+      <ReferenceFooter />
 
       {/* Modals */}
       <AuthModal

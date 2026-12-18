@@ -5,6 +5,7 @@ import { AdminLayout } from '@/app/layouts/AdminLayout';
 import { ProtectedRoute } from './ProtectedRoute';
 import { ForbiddenPage } from '@/components/ui/ForbiddenPage';
 import { NotFoundPage } from '@/components/ui/NotFoundPage';
+import { ReferenceHome } from '@/components/ReferenceDesign';
 
 // Route Adapters for Travel, Customer, Business, and Partner
 import {
@@ -60,7 +61,7 @@ export const router = createBrowserRouter([
     element: <MainLayout />,
     children: [
       // Travel Search & Booking Routes
-      { index: true, element: <ExploreRoute /> },
+      { index: true, element: <ReferenceHome /> },
       { path: 'flights', element: <FlightSearchRoute /> },
       { path: 'hotels', element: <HotelSearchRoute /> },
       { path: 'trains', element: <TrainSearchRoute /> },
